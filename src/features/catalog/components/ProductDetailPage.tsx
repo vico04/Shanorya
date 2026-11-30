@@ -77,8 +77,8 @@ export const ProductDetailPage = ({ onAddToCart }: ProductDetailPageProps) => {
     }
   };
 
-  const handleColorChange = (value: number) => {
-    setSelectedColor(value);
+  const handleColorChange = (colorId: number) => {
+    setSelectedColor(colorId);
 
     if (newText.trim() !== '') {
       setError('');
