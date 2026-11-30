@@ -29,8 +29,8 @@ export const ProductCustomization = ({
         required
       />
       <ul>
-        {colors.map((color, index) => (
-          <li key={index}>
+        {colors.map((color) => (
+          <li key={color.id}>
             <label>
               <input
                 type="radio"
