@@ -11,8 +11,13 @@ import { Header } from './shared/Header';
 const App = () => {
   //Ajout du state cartItems dans le composant parent
   const [cartItems, setCartItems] = useState<CartItem[]>(() => {
-    const savedStorage = localStorage.getItem('cartItems');
-    return savedStorage ? JSON.parse(savedStorage) : [];
+    try {
+      const savedStorage = localStorage.getItem('cartItems');
+      return savedStorage ? JSON.parse(savedStorage) : [];
+    } catch (error) {
+      console.error('Panier illisible dans le localStorage :', error);
+      return [];
+    }
   });
 
   const addToCart = (cartItem: CartItem) => {
